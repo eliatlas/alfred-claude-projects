@@ -34,6 +34,26 @@ def read_cwd(session_path):
     return None
 
 
+def is_linked_worktree(cwd):
+    """Check the nearest repository, including when cwd is a subdirectory."""
+    directory = os.path.realpath(cwd)
+    while True:
+        git_path = os.path.join(directory, ".git")
+        if os.path.isfile(git_path):
+            try:
+                with open(git_path, encoding="utf-8", errors="replace") as git_file:
+                    key, _, git_dir = git_file.readline().strip().partition(": ")
+            except OSError:
+                return False
+            return key == "gitdir" and os.path.isfile(
+                os.path.join(directory, git_dir, "commondir")
+            )
+        parent = os.path.dirname(directory)
+        if os.path.isdir(git_path) or parent == directory:
+            return False
+        directory = parent
+
+
 def recent_projects(session_paths):
     """Deduplicate projects by cwd, keeping the latest session timestamp."""
     sessions = []
@@ -47,11 +67,14 @@ def recent_projects(session_paths):
     unique = []
     for mtime, session_path in sorted(sessions, reverse=True):
         cwd = read_cwd(session_path)
-        if cwd and cwd not in seen and os.path.isdir(cwd):
-            seen.add(cwd)
-            unique.append((mtime, cwd))
-            if len(unique) == MAX_RESULTS:
-                break
+        if not cwd or cwd in seen:
+            continue
+        seen.add(cwd)
+        if not os.path.isdir(cwd) or is_linked_worktree(cwd):
+            continue
+        unique.append((mtime, cwd))
+        if len(unique) == MAX_RESULTS:
+            break
 
     return unique
 
