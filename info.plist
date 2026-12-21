@@ -34,11 +34,24 @@
 				<false/>
 			</dict>
 		</array>
+		<key>A7E3F1C2-5B4D-4E8A-9C61-2D7F0B3E9A14</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>B8F4A2D3-6C5E-4F9B-8D72-3E8A1C4F0B25</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 	</dict>
 	<key>createdby</key>
 	<string>Eli Atlas</string>
 	<key>description</key>
-	<string>Open recent Claude Code or Codex projects</string>
+	<string>Open recent Claude Code or Codex projects, or a Jira ticket</string>
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
@@ -193,6 +206,76 @@ APPLESCRIPT</string>
 			<key>version</key>
 			<integer>2</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>j</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>/usr/bin/osascript -l JavaScript jira.js "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Paste or type a key like BUB-788, or pick a project</string>
+				<key>title</key>
+				<string>Open Jira</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A7E3F1C2-5B4D-4E8A-9C61-2D7F0B3E9A14</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>skipqueryencode</key>
+				<false/>
+				<key>skipvarencode</key>
+				<false/>
+				<key>spaces</key>
+				<string></string>
+				<key>url</key>
+				<string>https://eliatlas.atlassian.net/browse/{query}</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>B8F4A2D3-6C5E-4F9B-8D72-3E8A1C4F0B25</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string>Type 'clp' to search recent Claude Code projects and open one in iTerm.
@@ -200,7 +283,10 @@ Type 'cxp' to search recent Codex projects and open one in iTerm.
 
 Modifiers:
 - Cmd: Reveal in Finder
-- Alt: Copy path to clipboard</string>
+- Alt: Copy path to clipboard
+
+Type 'j BUB-788' (or paste a Jira key or URL) to open the ticket.
+Type 'j' alone to pick a project, then type the ticket number.</string>
 	<key>uidata</key>
 	<dict>
 		<key>39FDEE3F-9C37-4E69-87F5-22F45D6A0B7C</key>
@@ -217,6 +303,20 @@ Modifiers:
 			<key>ypos</key>
 			<integer>250</integer>
 		</dict>
+		<key>A7E3F1C2-5B4D-4E8A-9C61-2D7F0B3E9A14</key>
+		<dict>
+			<key>xpos</key>
+			<integer>100</integer>
+			<key>ypos</key>
+			<integer>400</integer>
+		</dict>
+		<key>B8F4A2D3-6C5E-4F9B-8D72-3E8A1C4F0B25</key>
+		<dict>
+			<key>xpos</key>
+			<integer>400</integer>
+			<key>ypos</key>
+			<integer>400</integer>
+		</dict>
 		<key>C95B75B8-F523-485C-B9E9-DADD6EBBB474</key>
 		<dict>
 			<key>xpos</key>
@@ -226,7 +326,7 @@ Modifiers:
 		</dict>
 	</dict>
 	<key>version</key>
-	<string>1.1.1</string>
+	<string>1.2.0</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>

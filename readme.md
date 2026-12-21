@@ -1,10 +1,12 @@
 # Alfred Claude & Codex Projects
 
-Alfred workflow for quickly jumping into recent Claude Code and Codex projects.
+Alfred workflow for quickly jumping into recent Claude Code and Codex projects, and for opening Jira tickets.
 
 Type `clp` to see a fuzzy-searchable list of your recent Claude Code projects, sorted by last used. Hit Enter to open iTerm in that directory and automatically start `claude`.
 
 Type `cxp` for the same experience with projects from your recent Codex sessions. Hit Enter to open iTerm in that directory and automatically start `codex`.
+
+Type `j BUB-788` to open that Jira ticket on `eliatlas.atlassian.net`. Type `j` alone to pick a project, then type the ticket number.
 
 ## Install
 
@@ -20,6 +22,8 @@ Type `cxp` for the same experience with projects from your recent Codex sessions
 - `Enter` — open iTerm in the selected directory and start Claude Code or Codex, according to the keyword
 - `Cmd+Enter` — reveal the selected project in Finder
 - `Alt+Enter` — copy the selected project path
+- `j <key>` — open a Jira ticket; accepts `BUB-788`, `bub 788`, a pasted Jira URL, or text containing a key
+- `j` — list Jira projects (APPA, BUB, CAN, HUNT, MART, NEU, TIL); Enter fills in `BUB-`, then type the number
 
 ## How it works
 
@@ -41,9 +45,10 @@ The source files:
 
 - `info.plist` — Alfred workflow definition
 - `claude_projects.py` — Script Filter that extracts recent projects
+- `jira.js` — Script Filter for `j` (JavaScript for Automation, built into macOS); edit `PROJECTS` there when a Jira project is added
 
 To rebuild the `.alfredworkflow` bundle:
 
 ```bash
-zip -j ClaudeProjects.alfredworkflow info.plist claude_projects.py
+zip -j ClaudeProjects.alfredworkflow info.plist claude_projects.py jira.js
 ```
