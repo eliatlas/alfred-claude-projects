@@ -183,14 +183,20 @@ else
 	TERMINAL_COMMAND="claude"
 fi
 
-osascript &lt;&lt;APPLESCRIPT
-tell application "iTerm"
-	activate
-	create window with default profile
-	tell current session of current window
-		write text "cd \"$DIR\" &amp;&amp; clear &amp;&amp; $TERMINAL_COMMAND"
+# iTerm splits the command into arguments before zsh runs. Keep the path
+# out of the shell code and escape it for iTerm's double-quoted argument.
+DIR=${DIR//\\/\\\\}
+DIR=${DIR//\"/\\\"}
+COMMAND="/bin/zsh -lic \"cd -- \\\"\$1\\\" &amp;&amp; exec $TERMINAL_COMMAND\" alfred \"$DIR\""
+
+osascript - "$COMMAND" &lt;&lt;'APPLESCRIPT'
+on run argv
+	set launchCommand to item 1 of argv
+	tell application "iTerm"
+		activate
+		create window with default profile command launchCommand
 	end tell
-end tell
+end run
 APPLESCRIPT</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
@@ -326,7 +332,7 @@ Type 'j' alone to pick a project, then type the ticket number.</string>
 		</dict>
 	</dict>
 	<key>version</key>
-	<string>1.2.0</string>
+	<string>1.2.1</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>

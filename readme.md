@@ -31,6 +31,8 @@ Zero configuration. The workflow reads `~/.claude/projects/` and `~/.codex/sessi
 
 Projects are sorted by the last modification time of their session data.
 
+Both keywords start the selected CLI directly in a new iTerm window. An interactive login zsh loads your usual PATH and changes to the project directory. Exiting the CLI ends that terminal session.
+
 ## Requirements
 
 - [Alfred](https://www.alfredapp.com/) with Powerpack
